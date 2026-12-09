@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Satellite Crop Monitoring — Efim Solovyev</title>
+  <meta name="description" content="Case study: field-level Sentinel-2 NDVI monitoring prototype on experimental forage land near Lobnya — alerts before maps, zones before doses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <nav class="site-nav page-nav light" aria-label="Primary">
+    <div class="wrap">
+      <a class="nav-brand" href="../">Efim Solovyev</a>
+      <ul class="nav-links">
+        <li><a href="../#work">Work</a></li>
+        <li><a class="solid" href="https://github.com/kystkysto/agro" rel="noopener">Code</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="../#work">← All case studies</a>
+      <span class="eyebrow">Case 01 · Remote sensing · Lobnya</span>
+      <h1>Satellite Crop Monitoring</h1>
+      <p class="summary">A field-level Sentinel-2 monitoring prototype over experimental forage land near Lobnya: digitized parcels, phenology-based crop hypotheses, variable-rate productivity zones, and anomaly alerts a scout can act on.</p>
+    </div>
+  </header>
+
+  <article class="case-body">
+    <div class="wrap">
+      <span class="scope-label">Prototype scope — not business KPIs</span>
+      <div class="metrics">
+        <div class="metric">
+          <div class="val">20 fields</div>
+          <div class="lbl">Prototype coverage · 133 ha digitized</div>
+        </div>
+        <div class="metric">
+          <div class="val">27 dates</div>
+          <div class="lbl">Low-cloud Sentinel-2 scenes, 2022–2026</div>
+        </div>
+        <div class="metric">
+          <div class="val">VRA + alerts</div>
+          <div class="lbl">Delivered workflows in the viewer</div>
+        </div>
+      </div>
+
+      <h2>Product decisions</h2>
+      <ul class="tradeoffs">
+        <li><strong>Alerts before maps</strong> — a farm-wide NDVI map is a wall of colour; ranking fields against their own seasonal norm turns it into a short to-do list.</li>
+        <li><strong>Ship the zones, hold back the doses</strong> — productivity-zone geometry is defensible from NDVI; absolute seed/fertiliser rates need soil agrochemistry this data doesn’t contain.</li>
+        <li><strong>Crop type is a hypothesis, not a claim</strong> — labels come from phenology heuristics, shown with confidence and reasoning so an agronomist can overrule them in one look. Validating properly needs field visits; that is the next step, not a claim I make now.</li>
+        <li><strong>Quality gate before charts</strong> — a cloudy date silently plotted as an NDVI crash destroys trust; the SCL filter drops those dates automatically.</li>
+        <li><strong>Real boundaries first</strong> — every downstream layer is only as good as the polygons; digitize carefully before inventing features.</li>
+      </ul>
+
+      <div class="par-grid">
+        <div class="par-block">
+          <strong>Problem</strong>
+          <p>
+            Between site visits, forage researchers and agronomists lack a cheap, repeatable view of vegetation vigour
+            across experimental parcels. Commercial scouting SaaS targets large growers; raw Copernicus downloads need a GIS specialist.
+            The product question: can Sentinel-2 become field-level decisions — not just colour maps — on a real
+            experimental landscape, with honest limits called out.
+          </p>
+        </div>
+        <div class="par-block">
+          <strong>Action</strong>
+          <p>
+            Digitized 20 experimental parcels, then built the product chain:
+            Sentinel-2 L2A retrieval (27 low-cloud dates, 2022–2026) → per-field NDVI with an SCL quality gate →
+            phenology heuristics that propose a crop class per season and flag mowing/harvest from NDVI drops →
+            k-means productivity zones for variable-rate application → anomaly flags vs each field’s own seasonal norm.
+            Surfaced in an English Streamlit + Folium viewer with NDVI modes, zones, field cards, ranking and weather.
+          </p>
+        </div>
+        <div class="par-block">
+          <strong>Result</strong>
+          <p>
+            A working monitoring prototype: every field has a crop hypothesis with confidence and reasoning, candidate
+            field operations, and a variable-rate zone map. Anomaly alerts collapse the farm into a short
+            “check these first” list. Scope (20 fields / 27 dates) is the test bed; the product outcome is the
+            workflows — zones, alerts, field cards — labelled as heuristics and not yet validated in the field,
+            which is the next step rather than a footnote.
+          </p>
+        </div>
+      </div>
+
+      <h2>The product, running</h2>
+      <p>Screenshots from the live Streamlit viewer — NDVI, productivity zones, per-field crop cards, anomaly alerts, and weather in one screen.</p>
+
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="../assets/img/viewer-fields-overview.jpg" alt="Field monitor: NDVI over 20 digitized fields with alerts sidebar" width="1600" height="1166" loading="eager" />
+          <figcaption>20 monitored fields (133 ha), 1 Aug 2026. The sidebar lists fields whose latest NDVI sits below their own seasonal norm — 6 to check, 1 to watch — so a scout starts with what changed, not every polygon.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/img/viewer-zones-all.jpg" alt="Productivity zones across all fields for variable-rate application" width="1600" height="1166" loading="lazy" />
+          <figcaption>Productivity zones for variable-rate application — each field split by k-means on its multi-date NDVI mean, red (low vigour) → green (high). These are the geometries a VRA controller consumes.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/img/viewer-zones-field.jpg" alt="Productivity zones for Field 6, perennial forage" width="1600" height="1166" loading="lazy" />
+          <figcaption>Zoom to Field 6 (22.7 ha, perennial forage): a low-vigour core and high-vigour margins — a pattern that repeats across seasons — a starting point for differentiated rates, to be confirmed against soil sampling before anyone acts on it.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/img/viewer-field-card.jpg" alt="Field card with crop hypothesis, confidence and phenology rationale" width="1600" height="742" loading="lazy" />
+          <figcaption>Field card: crop hypothesis with confidence and the phenology reasoning (“sustained NDVI, green into autumn”), status vs the field’s own norm, and the multi-year rotation read from 27 cloud-free observations.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/img/viewer-ndvi-timeseries.jpg" alt="Field NDVI dynamics chart with statistics" width="1600" height="870" loading="lazy" />
+          <figcaption>Season dynamics with SCL-based quality accounting — valid-pixel share, cloud, surface composition — so a cloudy scene is never mistaken for a vigour crash.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/img/viewer-weather-forecast.jpg" alt="Weather context: precipitation, growing degree days and forecast" width="1600" height="1411" loading="lazy" />
+          <figcaption>Agronomic weather next to the NDVI: accumulated precipitation, growing degree days, hourly conditions and a 7-day forecast — the numbers behind “why did vigour move?”</figcaption>
+        </figure>
+      </div>
+
+      <h2>The field layer</h2>
+      <p>Boundaries were digitized on the Sentinel-2 true-colour scene over the experimental block — real parcel edges, not bounding boxes. Twenty fields, 133 hectares, ready for per-field statistics, zones and alerts.</p>
+
+      <p class="client-banner">
+        <strong>Research context:</strong>
+        Experimental fields of the Federal Williams Research Center of Forage Production and Agroecology,
+        Scientific Campus, Lobnya. Independent product work on publicly available Sentinel-2 imagery —
+        <strong>not a commissioned delivery</strong>. Crop type and management history are phenology hypotheses, not ground truth.
+      </p>
+
+      <div class="shot-grid solo">
+        <figure class="shot">
+          <img src="../assets/img/fields-digitized.png" alt="20 digitized field polygons over Sentinel-2 true-color imagery" width="1400" height="958" loading="lazy" />
+          <figcaption>Digitized field polygons over the peak-season Sentinel-2 scene — the geometry the rest of the product runs on.</figcaption>
+        </figure>
+      </div>
+
+      <h2>What is validated — and what is not</h2>
+      <p>
+        The NDVI time series and the weather layer are computed from source data and are as correct
+        as Sentinel-2 and the quality gate make them. Everything derived on top — crop type, rotation,
+        candidate field operations, productivity zones, anomaly thresholds — is a <strong>hypothesis the
+        product presents for a human to accept or reject</strong>. None of it has been checked against
+        ground truth. Nobody has yet walked these fields with the app open.
+      </p>
+      <p>
+        That boundary is deliberate, and stating it is part of the design. Validating crop inference needs
+        a season of field visits; validating alerts needs someone to record which flagged fields actually
+        had a problem, and which flags were noise. Until that exists, the product's job is not to be
+        believed — it is to show its reasoning and its confidence clearly enough that an agronomist can
+        overrule it in one glance. An unvalidated model that looks certain is worse than no model.
+      </p>
+
+      <h2>Architecture</h2>
+      <pre class="arch">Digitized field polygons (fields.geojson · 20 fields · 133 ha)
+    │
+Sentinel-2 L2A retrieval (Earth Search STAC)
+27 dates 2022–2026 ──► multi-band GeoTIFF + SCL
+    │
+    ├─► Crop-type heuristic (phenology per season)
+    │     + mowing / harvest events ──► field_metadata.json
+    │
+    ├─► Productivity zones (k-means on multi-date NDVI)
+    │     ──► zones.geojson (variable-rate application)
+    │
+    ├─► Per-field NDVI stats (SCL quality gate) ──► SQLite
+    │
+    └─► Streamlit + Folium viewer
+          ├── NDVI / contrast / mean / productivity-zone modes
+          ├── field card: crop hypothesis, rotation, operations, anomaly
+          ├── field ranking + alerts sidebar
+          └── weather: NASA POWER + Open-Meteo</pre>
+
+      <h2>Stack</h2>
+      <p>Python · Sentinel-2 L2A (Earth Search STAC) · rasterio · geopandas · shapely · GDAL · NumPy · SciPy · scikit-learn (k-means) · Streamlit · Folium · Matplotlib · SQLite · NASA POWER · Open-Meteo</p>
+
+      <h2>Artifacts</h2>
+      <ul>
+        <li><a href="https://github.com/kystkysto/agro" rel="noopener">Repository: kystkysto/agro</a> — data prep, crop-type, zones and viewer under <code>scripts/data_prep</code> and <code>streamlit/app</code></li>
+        <li>Data layers: <code>fields.geojson</code> (20 digitized fields), <code>field_metadata.json</code>, <code>zones.geojson</code>, <code>ndvi_stats.db</code></li>
+        <li>Research landscape: Federal Williams Research Center experimental fields (Lobnya) — source geography, not a client engagement</li>
+      </ul>
+
+      <h2>What I’d do next as a PM</h2>
+      <ul>
+        <li>Ground-truth crop labels and zones on a handful of field visits, then report precision per crop class.</li>
+        <li>Let agronomists correct a crop label in the UI and feed those corrections back as training signal.</li>
+        <li>Turn anomaly flags into a weekly digest (“3 fields dropped below norm this week”) instead of a dashboard someone has to remember to open.</li>
+      </ul>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="agri-assistant.html">Next: Agri Assistant →</a>
+      <a href="../">Home</a>
+    </div>
+  </footer>
+</body>
+</html>

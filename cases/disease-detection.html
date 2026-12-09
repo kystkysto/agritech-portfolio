@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plant Disease Detection — Efim Solovyev</title>
+  <meta name="description" content="Case study: two-stage CNN on PlantVillage lab photos — crop, probable disease, confidence, and rule-based guidance, with a deliberate hold until field accuracy is measured." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <nav class="site-nav page-nav light" aria-label="Primary">
+    <div class="wrap">
+      <a class="nav-brand" href="../">Efim Solovyev</a>
+      <ul class="nav-links">
+        <li><a href="../#work">Work</a></li>
+        <li><a class="solid" href="https://github.com/kystkysto/agro" rel="noopener">Code</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="../#work">← All case studies</a>
+      <span class="eyebrow">Case 03 · Computer vision · Hold decision</span>
+      <h1>Plant Disease Detection</h1>
+      <p class="summary">A photo of a leaf goes in; the pipeline returns crop, probable disease, confidence, and rule-based agronomic guidance. Built on PlantVillage lab photos — and stopped before becoming a diagnosis product, because lab accuracy does not transfer to a phone photo in a greenhouse.</p>
+    </div>
+  </header>
+
+  <article class="case-body">
+    <div class="wrap">
+      <span class="scope-label">Prototype scope — lab dataset, not field KPIs</span>
+      <div class="metrics">
+        <div class="metric">
+          <div class="val">2-stage</div>
+          <div class="lbl">Crop ID → disease ID pipeline</div>
+        </div>
+        <div class="metric">
+          <div class="val">PlantVillage</div>
+          <div class="lbl">Lab photos on uniform background</div>
+        </div>
+        <div class="metric">
+          <div class="val">Hold</div>
+          <div class="lbl">No scale until field accuracy</div>
+        </div>
+      </div>
+
+      <h2>Product decision</h2>
+      <p>
+        Lab accuracy on curated photos does not transfer to a phone photo in a greenhouse. I had no field-collected
+        data to validate against, so scaling a diagnosis product would have meant shipping treatment advice on
+        unvalidated confidence. I stopped instead — and kept the pipeline as a technical proof of the product shape
+        (photo → crop → probable disease → rule-based guidance), ready to resume once a small in-field labeled set exists.
+      </p>
+
+      <div class="par-grid">
+        <div class="par-block">
+          <strong>Problem</strong>
+          <p>Early blight, late blight, and bacterial spot are among the biggest preventable yield killers in nightshade crops. Diagnosis usually needs an agronomist's eye; by the time symptoms are obvious to an untrained grower, fungicide windows are often missed. The hypothesis: a phone photo plus a classifier can move diagnosis from "call an expert next week" to "act today" — <em>if</em> accuracy holds outside the lab.</p>
+        </div>
+        <div class="par-block">
+          <strong>Action</strong>
+          <p>Built a two-stage classification pipeline rather than one flat classifier. Stage one identifies the crop (tomato / potato / pepper); stage two routes the image to a per-crop disease head. Training used the PlantVillage nightshade subset — ~23.6k images of tomato, potato and sweet pepper on a uniform laboratory background — with standard augmentation and imbalance handling across crop counts. Inference returns crop, probable disease, confidence, and short rule-based agronomic notes (decision support, not a spray order).</p>
+        </div>
+        <div class="par-block">
+          <strong>Result</strong>
+          <p>Working prototype with saved weights and an inference script. Held-out lab evaluation was run at train time. The product outcome that matters is the hold: no user-facing diagnosis claim until a labeled in-field set measures the lab-to-field drop. Shipping treatment claims before that check would be the wrong kind of confidence.</p>
+        </div>
+      </div>
+
+      <h2>Key decisions and trade-offs</h2>
+      <ul class="tradeoffs">
+        <li><strong>Two-stage over one flat multi-class model</strong> — crop ID is cheap; per-crop disease heads stay small, retrainable independently, and new crops can be added without touching existing ones.</li>
+        <li><strong>Guidance strings, not prescriptions</strong> — each class carries short rule-based agronomic notes; they are decision support, not an automated spray order.</li>
+        <li><strong>Name the dataset and its limit</strong> — PlantVillage is lab photography on a clean background; that is exactly why field validation is the gate, not an afterthought.</li>
+        <li><strong>Shape first, field data second</strong> — the pipeline and UX questions had to be answered before investing in field collection. Scaling before measuring the gap would be a product failure, not a model win.</li>
+      </ul>
+
+      <h2>Architecture</h2>
+      <pre class="arch">Leaf photo
+    │
+    ▼
+Stage 1 · Crop ID (EfficientNetB0, fine-tuned)
+    │
+    ├── Tomato ──► MobileNetV2: bacterial spot / early blight /
+    │              late blight / healthy
+    ├── Potato ──► MobileNetV2: early blight / late blight / healthy
+    └── Pepper ──► MobileNetV2: bacterial spot / healthy
+    │
+    ▼
+Crop + probable disease + confidence + rule-based guidance</pre>
+
+      <h2>Stack</h2>
+      <p>Python · TensorFlow / Keras · EfficientNetB0 · MobileNetV2 · OpenCV · scikit-learn (evaluation) · Docker · PyTorch (EuroSAT land-cover side experiment)</p>
+
+      <h2>Artifacts</h2>
+      <ul>
+        <li><a href="https://github.com/kystkysto/agro" rel="noopener">Repository: kystkysto/agro</a> — training and inference code, Docker images</li>
+        <li>Saved weights: crop classifier (Keras) and EuroSAT RGB model (PyTorch)</li>
+        <li>Dataset: PlantVillage (nightshade subset) — lab photos; not a field corpus</li>
+      </ul>
+
+      <h2>Where this goes next</h2>
+      <ul>
+        <li>Agree an acceptable false-negative rate with agronomists — missing late blight costs a field; a false alarm costs one spray.</li>
+        <li>Collect a small labeled in-field set to measure the lab-to-field accuracy drop before any user-facing claim.</li>
+        <li>Wire the classifier into the <a href="agri-assistant.html">Agri Assistant</a> so a photo in Telegram returns probable disease plus rule-based guidance in one conversation — only after that field-accuracy check.</li>
+      </ul>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="greenhouse-discovery.html">Next: Greenhouse Discovery →</a>
+      <a href="../">Home</a>
+    </div>
+  </footer>
+</body>
+</html>

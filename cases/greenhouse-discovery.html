@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Greenhouse Tracking — Discovery &amp; Requirements — Efim Solovyev</title>
+  <meta name="description" content="Case study: discovery and ~60 pages of requirements for asset and operations tracking across a large greenhouse operation — ending in a decision not to build." />
+  <meta property="og:title" content="Greenhouse Tracking — Discovery That Ended in a No" />
+  <meta property="og:description" content="Discovery with a grower, a hardware integrator and vendors; ~60 pages of requirements; implementation paused because the economics did not justify it." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kystkysto.github.io/agritech-portfolio/cases/greenhouse-discovery.html" />
+  <meta property="og:image" content="https://kystkysto.github.io/agritech-portfolio/assets/img/viewer-fields-overview.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <nav class="site-nav page-nav light" aria-label="Primary">
+    <div class="wrap">
+      <a class="nav-brand" href="../">Efim Solovyev</a>
+      <ul class="nav-links">
+        <li><a href="../#work">Work</a></li>
+        <li><a class="solid" href="../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="../#work">← All case studies</a>
+      <span class="eyebrow">Case 04 · Discovery · Protected cultivation</span>
+      <h1>Greenhouse Tracking: Discovery That Ended in a No</h1>
+      <p class="summary">A large grower wanted tracking across its greenhouse complexes. I ran discovery with the grower, a hardware integrator and vendors, and wrote the requirements that a commercial proposal would be built on. The proposal was priced, and the customer paused implementation — because the automation cost more than the problem did.</p>
+    </div>
+  </header>
+
+  <article class="case-body">
+    <div class="wrap">
+      <span class="scope-label">Discovery engagement — outcome was a decision, not a shipped system</span>
+      <div class="metrics">
+        <div class="metric">
+          <div class="val">~60 pages</div>
+          <div class="lbl">Requirements, competitor and solution analysis</div>
+        </div>
+        <div class="metric">
+          <div class="val">3 sides</div>
+          <div class="lbl">Grower, hardware integrator, vendors</div>
+        </div>
+        <div class="metric">
+          <div class="val">No build</div>
+          <div class="lbl">Economics did not justify the solution</div>
+        </div>
+      </div>
+
+      <h2>Product decision</h2>
+      <p>
+        After discovery and a priced proposal, the customer paused implementation: for this operation, the tracking
+        system cost more than the inefficiency it removed. A “no” with evidence is the deliverable — better than
+        hardware that gets installed once and quietly stops being maintained.
+      </p>
+
+      <div class="par-grid">
+        <div class="par-block">
+          <strong>Problem</strong>
+          <p>
+            A large agricultural holding running commercial greenhouse complexes wanted to track what happens
+            inside them — assets, movements and operations that were being recorded on paper and in people's heads.
+            They were looking for a contractor. What they were not looking for, yet, was a clear statement of which
+            problem was actually worth solving, at what precision, and at what cost. Without that,
+            any proposal is a guess dressed as a quote.
+          </p>
+        </div>
+        <div class="par-block">
+          <strong>Action</strong>
+          <p>
+            I worked as the link between the grower and a hardware integrator: interviewed the operation to
+            understand how work is really organised, interviewed vendors of tracking hardware, analysed competing
+            solutions and what each could and could not do under greenhouse conditions — humidity, metal structures,
+            seasonal labour, signal behaviour under glass. That became ~60 pages of requirements and analysis:
+            use cases, precision tiers, integration points and the open questions a quote depends on. LLM tooling
+            did the drafting volume; the interviews, structure and judgement did not delegate.
+          </p>
+        </div>
+        <div class="par-block">
+          <strong>Result</strong>
+          <p>
+            The requirements let the integrator price the work honestly — and the price told the truth: for this
+            operation, at this scale, the tracking system cost more than the inefficiency it removed. The customer
+            paused implementation. Nothing was built, and that is the correct outcome. The expensive version of this
+            project is the one that gets installed first and questioned in year two, when the sensors quietly stop
+            being maintained.
+          </p>
+        </div>
+      </div>
+
+      <h2>What discovery actually surfaced</h2>
+      <ul class="tradeoffs">
+        <li><strong>The stated problem was not the expensive one</strong> — "we don't know where things are" turned out to be cheaper to live with than to instrument, once installation, calibration and maintenance labour were counted over the asset's life.</li>
+        <li><strong>Precision is a price dial, not a requirement</strong> — zone-level, aisle-level and item-level tracking are three different products with an order-of-magnitude cost spread. Most conversations start at item level by default and never revisit it.</li>
+        <li><strong>Greenhouses are hostile to hardware</strong> — humidity, condensation, wash-downs, metal frames and seasonal staff turnover degrade both the equipment and the process discipline that keeps it accurate.</li>
+        <li><strong>The integrator's numbers were honest</strong> — the failure mode here would have been pushing for a smaller scope to win the deal, and delivering something that solves a fraction of the problem at most of the cost.</li>
+        <li><strong>A "no" is a deliverable</strong> — the customer ended discovery knowing what the system would cost and why it wasn't worth it. That is a result they can act on, and it took weeks rather than a failed year.</li>
+      </ul>
+
+      <h2>Why this case is here</h2>
+      <p>
+        Agriculture is full of hardware that was installed once and quietly stopped being used. A portfolio that
+        only shows things that shipped is a portfolio that hides half of the job. Deciding what not to build,
+        early and with evidence, is the part of product work that saves the most money — and it is the part that
+        never appears in a launch announcement.
+      </p>
+
+      <h2>Role</h2>
+      <p>
+        Independent product and requirements work, acting between the grower and the hardware integrator:
+        discovery interviews, competitor and solution analysis, vendor evaluation, requirements documentation,
+        and framing the go / no-go question so it could be answered on numbers.
+      </p>
+
+      <p class="client-banner">
+        <strong>Note on confidentiality:</strong> the customer and integrator are not named, and no commercial
+        figures from the engagement are reproduced here. What is described is the shape of the work and the
+        reasoning behind the outcome.
+      </p>
+
+      <a class="back-link" href="../#work">← All case studies</a>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Efim Solovyev · AgTech portfolio</span>
+      <span>Product management in agriculture &amp; applied AI</span>
+    </div>
+  </footer>
+</body>
+</html>

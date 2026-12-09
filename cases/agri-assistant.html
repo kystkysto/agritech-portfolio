@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agri Assistant — Efim Solovyev</title>
+  <meta name="description" content="Case study: multi-agent RAG assistant for farmers on Google ADK / Vertex AI with Telegram access and a human moderation loop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <nav class="site-nav page-nav light" aria-label="Primary">
+    <div class="wrap">
+      <a class="nav-brand" href="../">Efim Solovyev</a>
+      <ul class="nav-links">
+        <li><a href="../#work">Work</a></li>
+        <li><a class="solid" href="../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="../#work">← All case studies</a>
+      <span class="eyebrow">Case 02 · AI agents · Technical PM</span>
+      <h1>Agri Assistant</h1>
+      <p class="summary">A Telegram-first assistant that answers agronomy questions from a curated document base — built so that wrong chemical advice cannot silently reach a farmer.</p>
+    </div>
+  </header>
+
+  <article class="case-body">
+    <div class="wrap">
+      <span class="scope-label">Prototype scope — instrumented for a pilot, not scaled KPIs</span>
+      <div class="metrics">
+        <div class="metric">
+          <div class="val">4 metrics</div>
+          <div class="lbl">Activation · retention · completion · feedback</div>
+        </div>
+        <div class="metric">
+          <div class="val">HITL</div>
+          <div class="lbl">Human approves before KB enrichment</div>
+        </div>
+        <div class="metric">
+          <div class="val">2 paths</div>
+          <div class="lbl">Fast Telegram · full agent stack</div>
+        </div>
+      </div>
+
+      <h2>Product decisions</h2>
+      <ul class="tradeoffs">
+        <li><strong>Metrics designed before scale</strong> — activation, retention, completion and feedback are instrumented so a greenhouse pilot can be judged honestly, not with vanity chat volume.</li>
+        <li><strong>North Star for pilot:</strong> share of weekly active users who get at least one <em>moderated-or-sourced</em> answer they mark useful — quality of help, not message count.</li>
+        <li><strong>Human moderation in the loop</strong> — chemical and dosage advice never auto-enriches the knowledge base; a person approves it first. I am the moderator today; an agronomist owns that seat before any public pilot.</li>
+        <li><strong>Ship the lightweight Telegram path first</strong> — full ADK orchestration was too slow for chat UX; farmers got a direct Gemini + RAG path, heavy stack stayed behind the Web UI for complex tasks.</li>
+        <li><strong>RAG over fine-tuning</strong> — answers must cite a source a moderator can check; updating the corpus is a document upload, not a training run.</li>
+        <li><strong>Telegram over a native app</strong> — the target user already messages suppliers and family there; zero-install beat feature richness.</li>
+      </ul>
+
+      <div class="par-grid">
+        <div class="par-block">
+          <strong>Problem</strong>
+          <p>Smallholders and gardeners need answers at the moment of decision — what to spray, when to transplant, why leaves curl. Agronomists are scarce and expensive; generic LLM chatbots hallucinate dosage rates, which in agriculture is not an inconvenience but a liability. Meanwhile the actual answers exist, locked in textbooks and lecture PDFs nobody opens in the field.</p>
+        </div>
+        <div class="par-block">
+          <strong>Action</strong>
+          <p>Designed a modular agent system on Google ADK / Vertex AI. A root agent routes each question to tools: RAG over a curated agronomy PDF corpus (ingested with OCR into ChromaDB), session memory that summarizes user profiles, a playbook generator for step-by-step tasks, and web search as a fallback. Every answer can be rated in-chat; ratings land in a Streamlit moderation dashboard. Retrieval quality was evaluated before the RAG layer was trusted in the product — comparing a baseline retriever against a hybrid setup on the same question set — in a research sandbox (AgroAgentLab).</p>
+        </div>
+        <div class="par-block">
+          <strong>Result</strong>
+          <p>Working MVP: retrieval-grounded answers with sources, per-user memory, a feedback loop with human moderation, and dashboard metrics ready for a pilot. In progress: specialist agents per domain (open ground, greenhouse, livestock) and Vertex AI Agent Engine deployment.</p>
+        </div>
+      </div>
+
+      <h2>How the funnel is measured</h2>
+      <ul class="tradeoffs">
+        <li><strong>Activation</strong> — first useful answer received (not just bot start).</li>
+        <li><strong>Retention</strong> — return within the growing-season window.</li>
+        <li><strong>Task completion</strong> — user finishes a playbook or confirms the answer was actionable.</li>
+        <li><strong>Feedback</strong> — thumbs rate on answers (feeds the moderation loop).</li>
+      </ul>
+
+      <h2>Architecture</h2>
+      <pre class="arch">Telegram bot (polling, fast Gemini path)   ADK Web UI (full agent stack)
+                    │                              │
+                    └──────────┬───────────────────┘
+                               ▼
+                     Root Agent (router)
+                      ├── RAG tool ─── ChromaDB (OCR'd agronomy PDFs)
+                      ├── Memory ───── session + profile summaries
+                      ├── Playbook generator
+                      └── Google Search fallback
+                               │
+                               ▼
+                  👍/👎 feedback on every answer
+                               │
+                               ▼
+              Streamlit moderation dashboard (human review)
+                               │
+                               ▼
+              Approved answers → knowledge base enrichment</pre>
+
+      <h2>Stack</h2>
+      <p>Python 3.11 · Google ADK · Vertex AI / Gemini · ChromaDB · sentence-transformers · PyMuPDF + pytesseract (OCR ingestion) · python-telegram-bot · Streamlit · Docker · Cloud Build / GCS</p>
+
+      <h2>Artifacts</h2>
+      <ul>
+        <li>Codebase: agri-assistant (public repository being prepared — credentials and client data are being stripped first)</li>
+        <li>Retrieval evaluation notes from the AgroAgentLab research sandbox (same question set, baseline vs hybrid)</li>
+        <li>Moderation dashboard with live product metrics (activation, retention, completion, feedback)</li>
+      </ul>
+
+      <h2>Where this goes next</h2>
+      <ul>
+        <li>Finish specialist agents and route by user profile (greenhouse grower ≠ livestock keeper ≠ beginner).</li>
+        <li>Define the "safe answer" policy for chemical topics with a reviewing agronomist before any public pilot.</li>
+        <li>Pilot with one segment — greenhouse vegetable growers — and read the four dashboard metrics before expanding.</li>
+        <li>Connect the <a href="disease-detection.html">disease detection model</a>: photo in, probable disease plus rule-based agronomic guidance out, in one Telegram conversation — only after a field-accuracy check.</li>
+      </ul>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="disease-detection.html">Next: Plant Disease Detection →</a>
+      <a href="../">Home</a>
+    </div>
+  </footer>
+</body>
+</html>

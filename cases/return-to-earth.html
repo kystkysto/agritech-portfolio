@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Return to Earth Podcast — Efim Solovyev</title>
+  <meta name="description" content="Case study: automated agricultural podcast pipeline turning greenhouse agronomy PDFs into 22 produced audio episodes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <nav class="site-nav page-nav light" aria-label="Primary">
+    <div class="wrap">
+      <a class="nav-brand" href="../">Efim Solovyev</a>
+      <ul class="nav-links">
+        <li><a href="../#work">Work</a></li>
+        <li><a class="solid" href="../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="../#work">← All case studies</a>
+      <span class="eyebrow">Case 05 · Knowledge product</span>
+      <h1>Return to Earth Podcast</h1>
+      <p class="summary">A produced audio series that turns dense greenhouse agronomy textbooks into episodes for hands-busy work — and whose transcripts reuse as retrieval chunks for the Agri Assistant.</p>
+    </div>
+  </header>
+
+  <article class="case-body">
+    <div class="wrap">
+      <span class="scope-label">Prototype scope — production volume, not listener KPIs</span>
+      <div class="metrics">
+        <div class="metric">
+          <div class="val">22</div>
+          <div class="lbl">Episodes produced and transcribed</div>
+        </div>
+        <div class="metric">
+          <div class="val">2 formats</div>
+          <div class="lbl">Topic deep-dives + “don’t do X” series</div>
+        </div>
+        <div class="metric">
+          <div class="val">3 TTS</div>
+          <div class="lbl">Engines evaluated before shipping voice</div>
+        </div>
+      </div>
+
+      <h2>Product decisions</h2>
+      <ul class="tradeoffs">
+        <li><strong>One knowledge base, two products</strong> — annotated transcripts feed the Agri Assistant RAG corpus; the same greenhouse knowledge serves listening and Q&amp;A.</li>
+        <li><strong>Audio over chat for this job</strong> — passive learning during routine work is a different JTBD than on-demand answers.</li>
+        <li><strong>Script before TTS spend</strong> — text-only mode iterated editorial quality at near-zero cost; synthesis only on approved scripts.</li>
+        <li><strong>Evaluate voice, don’t default it</strong> — three TTS engines compared on the same script before locking production voice.</li>
+      </ul>
+
+      <div class="par-grid">
+        <div class="par-block">
+          <strong>Problem</strong>
+          <p>Long technical PDFs are difficult to use during hands-on greenhouse work, where reading time is limited and audio is easier to consume. The best greenhouse vegetable production knowledge already exists in textbooks — the content is right; the format fights the situation of use.</p>
+        </div>
+        <div class="par-block">
+          <strong>Action</strong>
+          <p>Built a pipeline and used it to ship a show, not a demo. A greenhouse vegetable agrotechnology PDF corpus feeds an LLM scripting stage (Gemini via OpenRouter); a text-only mode allowed cheap iteration before paying for synthesis. Three TTS engines were compared on the same script before settling on the production voice. Two editorial formats: topic deep-dives and a punchier “don’t do X” mistakes series.</p>
+        </div>
+        <div class="par-block">
+          <strong>Result</strong>
+          <p>22 produced episodes with annotated transcripts, a consistent host voice, and a pipeline that turns a new source PDF into a publishable episode. Transcripts are structured for reuse as retrieval chunks for the Agri Assistant — one knowledge base, two products.</p>
+        </div>
+      </div>
+
+      <h2>Architecture</h2>
+      <pre class="arch">Greenhouse agronomy PDF corpus
+        │
+        ▼
+LLM script stage (Gemini 2.5 Flash via OpenRouter)
+  ├── host-format script, episode arc
+  └── --text-only mode: iterate on script for free
+        │
+        ▼
+TTS stage (evaluated: gpt-4o-mini-tts / Gemini TTS / Silero)
+        │
+        ▼
+Episode MP3/WAV + annotated transcript
+        │
+        ├──► “Return to Earth” series (22 episodes)
+        └──► transcripts → future RAG chunks for Agri Assistant</pre>
+
+      <h2>Stack</h2>
+      <p>Python · OpenRouter API · Gemini 2.5 Flash (scripting) · GPT-4o-mini-TTS · Gemini TTS · Silero TTS (comparison) · httpx</p>
+
+      <h2>Artifacts</h2>
+      <ul>
+        <li>22 episode files (MP3/WAV) with annotated transcripts</li>
+        <li>Pipeline code: AudioFarm (public repository being prepared — source textbook PDFs are copyrighted and will be excluded)</li>
+        <li>Sample episodes for public hosting are being selected</li>
+      </ul>
+
+      <h2>Where this goes next</h2>
+      <ul>
+        <li>Publish 2–3 sample episodes on a public host and measure completion rate against episode length.</li>
+        <li>Tie the editorial calendar to the crop calendar — transplanting, fertigation, and IPM windows dictate what's relevant when.</li>
+        <li>Feed transcripts into the <a href="agri-assistant.html">Agri Assistant</a> RAG corpus, closing the loop between the listening product and the Q&amp;A product.</li>
+      </ul>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="satellite-ndvi.html">← Back to case 01</a>
+      <a href="../">Home</a>
+    </div>
+  </footer>
+</body>
+</html>

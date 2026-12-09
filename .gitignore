@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+.idea/
+.vscode/
+docs/
+.cursor/
+.agents/
+AGENTS.md
+STATE.md
+tools/
